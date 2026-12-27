@@ -1,0 +1,56 @@
+name: Verify DevScale
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: devscale_test
+        ports: ["5432:5432"]
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 12
+    env:
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/devscale_test
+      NEXT_PUBLIC_APP_URL: http://127.0.0.1:3000
+      SMTP_DISABLED: "1"
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npx prisma generate
+      - name: Check an existing board on a separate local database
+        env:
+          PGHOST: localhost
+          PGUSER: postgres
+          PGPASSWORD: postgres
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/legacy_test
+        run: |
+          createdb legacy_test
+          psql -X -d legacy_test -v ON_ERROR_STOP=1 -f prisma/migrations/0001_baseline/migration.sql -f tests/legacy.sql
+          npx prisma migrate resolve --applied 0001_baseline
+          npx prisma migrate deploy
+          psql -X -d legacy_test -v ON_ERROR_STOP=1 -f tests/assert-upgrade.sql
+          npx prisma migrate diff --from-config-datasource --to-schema prisma/schema.prisma --exit-code
+      - run: npx prisma migrate deploy
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run test:db
+      - run: npm run build
+
+      - run: npx playwright install --with-deps chromium
+      - name: Exercise the built application
+        run: |
+          node node_modules/next/dist/bin/next start -H 127.0.0.1 -p 3000 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          curl --retry 15 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:3000/api/health
+          npm run test:http
+          npm run test:browser
