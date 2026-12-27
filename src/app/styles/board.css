@@ -1,0 +1,256 @@
+@layer components {
+  /* Board */
+  /* Give drag targets a single scroll ancestor at every width. */
+  .app-shell > main:has(> .board) {
+    overflow: clip;
+  }
+  .board {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background: white;
+  }
+  .board-head {
+    overflow-y: auto;
+    max-height: 55%;
+    flex-shrink: 0;
+    padding: 22px 28px 16px;
+  }
+  .path {
+    font-size: 13px;
+    color: var(--color-secondary);
+    margin-bottom: 18px;
+  }
+  .path a:hover {
+    color: var(--color-accent);
+  }
+  .path span,
+  .lane-heading :is(h2, h3) {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .board-head .page-title {
+    margin-bottom: 22px;
+  }
+  .board-head .page-title > div:first-child {
+    min-width: 0;
+    flex: 1;
+  }
+  .board-head .page-title p {
+    max-height: 65px;
+    overflow: auto;
+  }
+  .board .avatar-stack {
+    margin-right: 12px;
+  }
+  .segmented button {
+    padding: 9px 12px;
+    color: var(--color-secondary);
+  }
+  .tools .search {
+    width: 220px;
+  }
+  .filters,
+  .filter-note {
+    margin-top: 12px;
+    flex-wrap: wrap;
+  }
+  .filter-note {
+    color: var(--color-secondary);
+    font-size: 13px;
+  }
+  .board-scroll {
+    display: flex;
+    align-items: stretch;
+    gap: 16px;
+    padding: 4px 28px 24px;
+    overflow: auto;
+    flex: 1;
+    min-height: 0;
+    outline-offset: -2px;
+  }
+  .lane {
+    border-radius: 8px;
+    background: var(--lane);
+    min-width: 0;
+  }
+  .board-scroll > .lane {
+    flex: 1 0 clamp(248px, 19vw, 328px);
+    min-height: max-content;
+    max-width: 410px;
+    display: flex;
+    flex-direction: column;
+  }
+  .lane-heading {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: var(--lane);
+    border-radius: 8px;
+    min-height: 52px;
+    padding: 0 10px 0 16px;
+    gap: 7px;
+  }
+  .lane-heading i {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .lane-heading :is(h2, h3) {
+    font-size: 14px;
+    letter-spacing: -0.01em;
+  }
+  .count {
+    font-size: 12px;
+    border-radius: 6px;
+    padding: 1px 6px;
+    color: var(--color-secondary);
+    background: #e1e5ec;
+    margin-right: auto;
+  }
+  .lane-heading .icon-button {
+    width: 28px;
+  }
+  .lane-body {
+    padding: 2px 10px 14px;
+    flex: 1;
+    min-height: 100px;
+    border-radius: 8px;
+    transition: background-color 0.14s;
+  }
+  .lane-body[data-over="true"] {
+    background: #e3e5ff;
+    outline: 1px dashed var(--color-accent);
+    outline-offset: -2px;
+  }
+  .lane-empty {
+    text-align: center;
+    font-size: 13px;
+    color: var(--color-secondary);
+    margin: 18px 0;
+  }
+  .task-card {
+    position: relative;
+    background: white;
+    border: 1px solid #e4e7ed;
+    border-radius: 8px;
+    box-shadow: var(--shadow-card);
+  }
+  .lane-body .task-card {
+    margin-bottom: 10px;
+  }
+  .lane-body .task-card:hover,
+  .task-card:focus-within {
+    border-color: #b8bbec;
+  }
+  .task-card[data-dragging="true"] {
+    border-color: var(--color-accent);
+  }
+  .drag-handle {
+    position: absolute;
+    top: 5px;
+    right: 4px;
+    display: grid;
+    place-items: center;
+    color: #788399;
+    width: 28px;
+    height: 32px;
+    border-radius: 6px;
+    touch-action: none;
+    cursor: grab;
+  }
+  .drag-handle:hover,
+  .drag-handle:focus-visible {
+    background: var(--color-tint);
+    color: var(--color-accent);
+  }
+  .summary {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    padding: 14px;
+    width: 100%;
+    text-align: left;
+    border-radius: 8px;
+  }
+  .task-name {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+  }
+  .lane-body .task-name {
+    padding-right: 18px;
+  }
+  .task-meta {
+    font-size: 12px;
+    min-height: 24px;
+    gap: 12px;
+  }
+  .task-meta time {
+    gap: 4px;
+    color: var(--color-secondary);
+  }
+  .task-meta .avatar {
+    margin-left: auto;
+    width: 25px;
+    height: 25px;
+    font-size: 11px;
+  }
+  .add-item {
+    color: var(--color-secondary);
+    padding: 9px;
+    width: 100%;
+    justify-content: center;
+    white-space: nowrap;
+  }
+  .add-item:hover {
+    background: #e3e7ee;
+    color: var(--color-ink);
+  }
+  .backlog {
+    margin: 4px 28px 24px;
+    overflow: auto;
+  }
+  .backlog-header,
+  .backlog .summary {
+    display: grid;
+    grid-template-columns: minmax(170px, 2fr) minmax(110px, 1fr) 90px 92px 62px;
+    align-items: center;
+    gap: 12px;
+    min-width: 640px;
+    padding: 10px 16px;
+    border-radius: 0;
+  }
+  .backlog-header {
+    background: var(--color-canvas);
+    color: var(--color-secondary);
+    font-size: 13px;
+    font-weight: 500;
+  }
+  .backlog .summary {
+    border-top: 1px solid var(--color-line);
+    min-height: 52px;
+    outline-offset: -3px;
+  }
+  .backlog .summary:hover {
+    background: var(--color-canvas);
+  }
+  .backlog .task-meta {
+    display: contents;
+  }
+  .backlog .priority {
+    grid-column: 3;
+    justify-self: start;
+  }
+  .backlog time {
+    grid-column: 4;
+  }
+  .backlog .avatar {
+    grid-column: 5;
+    margin: 0;
+  }
+}
