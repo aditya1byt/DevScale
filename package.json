@@ -1,0 +1,53 @@
+{
+  "name": "devscale",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "prisma generate && next build --webpack",
+    "start": "next start",
+    "lint": "eslint",
+    "test": "tsx --test tests/unit.test.ts tests/email.test.ts",
+    "test:db": "tsx --test tests/db.test.ts",
+    "typecheck": "tsc --noEmit",
+    "test:http": "tsx --test tests/http.test.ts",
+    "check:production": "node --env-file-if-exists=.env scripts/check-production.mjs",
+    "check:smtp": "node --env-file-if-exists=.env scripts/check-smtp.mjs",
+    "test:browser": "playwright test"
+  },
+  "dependencies": {
+    "@hello-pangea/dnd": "^18.0.1",
+    "@prisma/adapter-pg": "7.10.1",
+    "@prisma/client": "7.10.1",
+    "@tanstack/react-query": "^5.101.2",
+    "bcryptjs": "^3.0.3",
+    "dotenv": "^17.4.2",
+    "lucide-react": "^1.22.0",
+    "next": "16.5.3",
+    "nodemailer": "10.6.10",
+    "pg": "^8.22.0",
+    "prisma": "7.10.1",
+    "react": "19.2.9",
+    "react-dom": "19.2.9",
+    "sonner": "^2.0.7",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.5.3",
+    "tailwindcss": "^4",
+    "tsx": "^4.22.4",
+    "typescript": "^5",
+    "@types/pg": "^8.20.0",
+    "@playwright/test": "1.66.1",
+    "prettier": "3.10.3"
+  },
+  "overrides": {
+    "effect": "3.22.1",
+    "mysql2": "3.27.0"
+  }
+}

@@ -1,0 +1,151 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+node_modules/
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# testing
+coverage/
+test-results/
+playwright-report/
+playwright/.cache/
+
+# next.js
+.next/
+/out/
+
+# production
+build/
+dist/
+
+# misc
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+*.code-workspace
+*.suo
+*.user
+*.swp
+*.swo
+*~
+
+# Private credentials
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+id_rsa
+id_ed25519
+.npmrc
+.netrc
+.pgpass
+.aws/
+.ssh/
+secrets/
+credentials*.json
+*service-account*.json
+*service_account*.json
+*serviceAccount*.json
+*firebase-adminsdk*.json
+
+# debug
+logs/
+*.log
+*.log.*
+*.err
+*.pid
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# env files (can opt-in for committing if needed)
+.env*
+!/.env.example
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# Local databases, backups and user files. Keep schema migrations and test SQL.
+/.devscale-local/
+postgres-data/
+pgdata/
+database-password
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+*.sqlite*-*
+*.dump
+*.backup
+*.bak
+*.sql
+*.sql.*
+!/prisma/migrations/*/migration.sql
+!/scripts/preflight.sql
+!/tests/legacy.sql
+!/tests/assert-upgrade.sql
+backups/
+dumps/
+uploads/
+user-uploads/
+
+# Local artifacts and temporary files
+tmp/
+temp/
+*.tmp
+*.temp
+.cache/
+.eslintcache
+/output/
+*.retired
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+
+# Local AI tools, prompts and conversation exports
+CLAUDE.md
+AGENTS.md
+GEMINI.md
+.cursorrules
+.cursor/
+.claude/
+.windsurfrules
+.windsurf/
+.aider*
+.github/copilot-instructions.md
+.github/instructions/
+.continue/
+.codex/
+.agents/
+.gemini/
+prompt/
+prompts/
+*.prompt.*
+prompt*.md
+prompt*.txt
+chat-exports/
+chats/
+chat*.json*
+chat*.md
+chat*.txt
+conversations/
+conversation*.json*
+conversation*.md
+conversation*.txt
+scratch/
+notes/
